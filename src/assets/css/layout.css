@@ -1,0 +1,56 @@
+/* Base reset and use theme variables */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:inherit;background:var(--bg);color:var(--muted)}
+
+.header{background:var(--card);box-shadow:0 6px 20px rgba(2,6,23,0.06);position:sticky;top:0;z-index:40}
+/* Smooth sticky header transitions */
+.header{transition:padding 240ms ease, backdrop-filter 300ms ease, box-shadow 240ms ease, transform 200ms ease}
+.header.scrolled{backdrop-filter: blur(6px) saturate(1.03); padding:6px 0; box-shadow:0 18px 40px rgba(2,6,23,0.12);}
+
+/* ----- Top Bar ----- */
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:1px solid rgba(15,23,42,0.04);max-width:1200px;margin:0 auto}
+
+/* helper to constrain width when needed */
+.global-width{max-width:1200px;margin:0 auto;padding:6px 20px;display:flex;align-items:center;gap:18px}
+
+.nav-primary ul{display:flex;list-style:none;gap:18px;align-items:center}
+.nav-primary{flex:1;display:flex;justify-content:center}
+.nav-primary a{color:var(--muted);font-weight:600;text-decoration:none;padding:8px 10px;border-radius:8px;transition:all .18s}
+.nav-primary a:hover{color:var(--primary);transform:translateY(-3px)}
+.nav-primary a.active{color:var(--primary);box-shadow:inset 0 -2px 0 var(--primary)}
+
+.logo{width:140px;height:auto;transition:width 220ms ease, transform 220ms ease}
+.logo.small{width:92px}
+.header-right{display:flex;align-items:center;gap:12px}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;padding:8px;border-radius:8px}
+.user-btn{background:transparent;border:none;cursor:pointer;font-weight:700;padding:6px 8px}
+.login-btn,.logout-btn{background:var(--primary);color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;transition:transform .18s, box-shadow .18s}
+.login-btn:hover,.logout-btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(2,6,23,0.08)}
+
+/* ----- Navbar Xanh ----- */
+.nav-blue{background:var(--primary);padding:8px 0}
+.nav-blue ul{display:flex;justify-content:center;list-style:none;padding:0;margin:0}
+.nav-blue li a{display:block;padding:10px 18px;color:#fff;font-size:16px;text-decoration:none}
+
+
+/* MAIN CONTENT */
+.main-content{padding:28px 20px;min-height:72vh;max-width:1200px;margin:0 auto}
+
+/* FOOTER */
+.footer{text-align:center;padding:18px;background:var(--primary);color:#fff;font-size:14px}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px){.top-bar{flex-direction:column;gap:10px;padding:10px}.menu-left ul{flex-wrap:wrap;justify-content:center}.header-center .logo{width:200px}.nav-blue ul{flex-wrap:wrap}}
+/* Fade-in animation when needed */
+.fade-in{animation:fadeInDown .6s ease-in-out}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+
+.hover-scale{transition:transform .22s,box-shadow .22s}
+.hover-scale:hover{transform:scale(1.04)}
+
+.nav-link{position:relative;padding-bottom:2px;transition:color .18s}
+.nav-link:hover{color:var(--accent)}
+.nav-link::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--accent);transition:width .2s}
+.nav-link:hover::after{width:100%}
+
+.cart-badge{background:var(--danger);color:#fff;border-radius:999px;padding:2px 7px;font-size:12px;margin-left:8px;display:inline-block}
